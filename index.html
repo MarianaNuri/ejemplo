@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mariana Chavez Nuricumbo — Portafolio</title>
+  <meta name="description" content="Página de presentación de mariana CHavez Nuricumbo — ejemplo para GitHub Pages">
+
+  <!-- Google Fonts: Montserrat para títulos, Inter para texto -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos internos: mantén todo en un único archivo para GitHub Pages demo -->
+  <style>
+    /* Variables de color: paleta minimalista / modo oscuro por defecto */
+    :root{
+      --bg: #0f1724; /* fondo oscuro */
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #6ee7b7; /* verde suave */
+      --accent-2: #60a5fa; /* azul suave */
+      --text: #e6eef6;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 12px;
+      --max-width: 1000px;
+    }
+
+    /* Clase alternativa que el botón puede activar para cambiar el fondo (efecto simple) */
+    .alt-theme{
+      --bg: #f7fafc; /* fondo claro */
+      --card: #ffffff;
+      --muted: #475569;
+      --text: #0b1220;
+    }
+
+    /* Reset simple y tipografía */
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent), var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:40px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* Contenedor principal centrado */
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:36px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      display:grid;
+      grid-template-columns: 1fr; /* diseño de columna única ahora que se eliminó la tarjeta lateral */
+      gap:20px;
+      align-items:start;
+    }
+
+    /* Hero / información principal */
+    header h1{
+      margin:0 0 8px 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size:clamp(26px, 4vw, 36px);
+      letter-spacing:0.4px;
+      text-transform:none;
+    }
+    header p.lead{
+      margin:0 0 18px 0;
+      color:var(--muted);
+      font-size:clamp(14px, 1.8vw, 16px);
+    }
+
+    /* Botones */
+    .actions{display:flex;gap:12px;margin-top:12px}
+    .btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:var(--bg);
+      border:0;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;
+      box-shadow:0 6px 18px rgba(96,165,250,0.08);transition:transform .14s ease, box-shadow .14s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06)}
+
+    /* Notas: la tarjeta lateral fue removida para un diseño más sencillo.
+       Se conservan variables y estilos principales para la sección de contenido. */
+
+    /* Pie / footer */
+    footer{grid-column:1 / -1;margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* Responsive: en pantallas pequeñas apilar columnas */
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;}
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Contenedor principal: todo en un único archivo para fácil despliegue en GitHub Pages -->
+  <main class="container" role="main">
+
+    <!-- Sección principal: nombre y biografía breve -->
+    <section>
+      <!-- Nombre: visible y claro -->
+      <header>
+        <h1>Mariana Chavez Nuricumbo</h1>
+        <!-- Biografía corta: texto dado por el usuario -->
+        <p class="lead">este es un trabajo para ejemplificar el uso de git hub pages</p>
+      </header>
+
+      <!-- Breve párrafo de presentación con algunas notas para quien aprende GitHub Pages -->
+      <!-- Comentario: explica que este bloque puede editarse directamente en el repositorio -->
+      <p>
+        Bienvenido/a a esta página de demostración. Está construida como un único archivo HTML
+        con estilos y scripts embebidos para que sea fácil de subir a un repositorio y publicar en GitHub Pages.
+      </p>
+
+      <!-- Acciones interactivas: botón cambia tema/ fondo, otro copia una línea de contacto (ejemplo) -->
+      <div class="actions">
+        <button class="btn" id="toggleTheme">Cambiar fondo</button>
+        <button class="btn ghost" id="sayHi">Saludar (consola)</button>
+      </div>
+    </section>
+
+    <!-- Tarjeta lateral con datos rápidos y chips de habilidades -->
+    <aside class="card" aria-label="Información rápida">
+      <h3>Sobre este ejemplo</h3>
+      <p>Archivo único para aprender a usar GitHub Pages. Edita y sube `index.html` al branch `gh-pages` o `main`.</p>
+
+      <div class="chips" aria-hidden="false">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">Responsive</span>
+      </div>
+    </aside>
+
+    <footer>
+      <!-- Nota para estudiantes: explicación breve sobre cómo funciona GitHub Pages -->
+      - Consejo: para publicar, crea un repositorio en GitHub y sube este `index.html`. Activa GitHub Pages desde la configuración.
+    </footer>
+  </main>
+
+  <!-- JavaScript simple e instructivo: efectos y mensajes en consola -->
+  <script>
+    // Mensaje de bienvenida en la consola: útil cuando se inspecciona la página
+    // Indica el propósito del archivo para quien aprende a usar GitHub Pages
+    document.addEventListener('DOMContentLoaded', function(){
+      console.log('Hola, soy mariana CHavez Nuricumbo — ejemplo para GitHub Pages.');
+      console.log('Edita el archivo index.html y vuelve a subirlo para ver cambios en tu sitio.');
+    });
+
+    // Selecciona los botones y agrega los controladores
+    const toggleBtn = document.getElementById('toggleTheme');
+    const sayHiBtn = document.getElementById('sayHi');
+
+    // Función que alterna una clase en <body> para cambiar la paleta usando variables CSS
+    function toggleBackground(){
+      // Alterna la clase .alt-theme en el elemento body
+      document.body.classList.toggle('alt-theme');
+      // Mensaje informativo en consola para seguimiento de cambios
+      console.log('Tema alternado. Clase alt-theme:', document.body.classList.contains('alt-theme'));
+    }
+
+    // Función demostrativa que muestra un mensaje de bienvenida en la consola
+    function sayHi(){
+      const name = 'mariana CHavez Nuricumbo';
+      console.log(`¡Hola ${name}! Gracias por ver esta demo.`);
+      // También mostramos una alerta breve para el usuario (opcional)
+      // alert(`¡Hola ${name}!`);
+    }
+
+    // Conectar funciones con botones
+    toggleBtn.addEventListener('click', toggleBackground);
+    sayHiBtn.addEventListener('click', sayHi);
+
+  </script>
+
+</body>
+</html>
